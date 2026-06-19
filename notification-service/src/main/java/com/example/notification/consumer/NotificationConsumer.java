@@ -26,11 +26,10 @@ public class NotificationConsumer {
             topics = "orders",
             groupId = "notification-group"
     )
-    @Transactional
-    public void consume(String message) {
+    //@Transactional
+    public void consume(OrderEvent event) {
 
         try {
-            /*OrderEvent event = mapper.readValue(message,OrderEvent.class);
             System.out.println("STEP 1: Event received");
             System.out.println(event);
             System.out.println("STEP 2: Checking duplicate");
@@ -41,12 +40,10 @@ public class NotificationConsumer {
             System.out.println("STEP 3: Send Email");
             emailService.sendEmail(event);
             repository.save(new ProcessedEvent(event.getEventId(),LocalDateTime.now()));
-            System.out.println("Notification processed: " + event.getOrderId());*/
+            System.out.println("Notification processed: " + event.getOrderId());
 
-            throw new RuntimeException(
-                    "Testing DLT"
-            );
-
+            /*System.out.println("Received Event: "+event);
+            throw new RuntimeException("Testing DLT");*/
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException(e);

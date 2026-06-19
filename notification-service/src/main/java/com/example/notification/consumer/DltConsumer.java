@@ -15,19 +15,12 @@ public class DltConsumer {
 
     @KafkaListener(
             topics = "orders-dlt",
-            groupId = "inventory-dlt-group"
+            groupId = "notification-dlt-group"
     )
-    public void consume(String message)
+    public void consume(OrderEvent event)
             throws Exception {
 
         System.out.println("===== DLT EVENT RECEIVED =====");
-
-        OrderEvent event =
-                mapper.readValue(
-                        message,
-                        OrderEvent.class
-                );
-
         System.out.println(event);
     }
 }

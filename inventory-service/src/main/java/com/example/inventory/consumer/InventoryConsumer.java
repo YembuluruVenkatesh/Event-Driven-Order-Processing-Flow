@@ -18,25 +18,15 @@ public class InventoryConsumer {
 
     private final InventoryService inventoryService;
     private final ProcessedEventRepository repository;
-    private final ObjectMapper objectMapper;
 
     @KafkaListener(
             topics = "orders",
             groupId = "inventory-group"
     )
     @Transactional
-    public void consume(String payload) {
+    public void consume(OrderEvent event) {
 
         try {
-
-            System.out.println("RAW PAYLOAD:");
-            System.out.println(payload);
-
-            OrderEvent event =
-                    objectMapper.readValue(
-                            payload,
-                            OrderEvent.class
-                    );
 
             System.out.println("STEP 1: Event received");
             System.out.println(event);

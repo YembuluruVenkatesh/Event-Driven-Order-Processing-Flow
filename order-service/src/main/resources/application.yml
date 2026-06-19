@@ -18,10 +18,9 @@ spring:
 
     producer:
       key-serializer:
-        org.apache.kafka.common.serialization.StringSerializer
-
+        org.springframework.kafka.support.serializer.JsonSerializer
       value-serializer:
-        org.apache.kafka.common.serialization.StringSerializer
+        org.springframework.kafka.support.serializer.JsonSerializer
 
       properties:
         enable.idempotence: true

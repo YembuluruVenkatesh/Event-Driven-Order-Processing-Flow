@@ -9,14 +9,12 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class OrderProducer {
 
-    private final KafkaTemplate<String, String>
+    private final KafkaTemplate<String, OrderEvent>
             kafkaTemplate;
 
-    public void publish(String payload) {
+    public void publish(OrderEvent event) {
 
         kafkaTemplate.send(
-                "orders",
-                payload
-        );
+                "orders",event);
     }
 }
