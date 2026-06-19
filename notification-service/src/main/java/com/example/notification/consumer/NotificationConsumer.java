@@ -30,41 +30,25 @@ public class NotificationConsumer {
     public void consume(String message) {
 
         try {
-
-            OrderEvent event =
-                    mapper.readValue(
-                            message,
-                            OrderEvent.class
-                    );
-
-            if (repository.existsById(
-                    event.getEventId())) {
-
-                System.out.println(
-                        "Duplicate event ignored"
-                );
-
+            /*OrderEvent event = mapper.readValue(message,OrderEvent.class);
+            System.out.println("STEP 1: Event received");
+            System.out.println(event);
+            System.out.println("STEP 2: Checking duplicate");
+            if (repository.existsById(event.getEventId())) {
+                System.out.println("Duplicate event ignored");
                 return;
             }
-
+            System.out.println("STEP 3: Send Email");
             emailService.sendEmail(event);
+            repository.save(new ProcessedEvent(event.getEventId(),LocalDateTime.now()));
+            System.out.println("Notification processed: " + event.getOrderId());*/
 
-            repository.save(
-                    new ProcessedEvent(
-                            event.getEventId(),
-                            LocalDateTime.now()
-                    )
-            );
-
-            System.out.println(
-                    "Notification processed: "
-                            + event.getOrderId()
+            throw new RuntimeException(
+                    "Testing DLT"
             );
 
         } catch (Exception e) {
-
             e.printStackTrace();
-
             throw new RuntimeException(e);
         }
     }
