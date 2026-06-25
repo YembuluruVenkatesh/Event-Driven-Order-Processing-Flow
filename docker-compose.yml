@@ -111,3 +111,18 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+
+  payment-service:
+    build:
+      context: ./payment-service
+
+    container_name: payment-service
+
+    ports:
+      - "8084:8084"
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy

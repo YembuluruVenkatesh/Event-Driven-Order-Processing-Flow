@@ -59,6 +59,7 @@ URL :http://localhost:8080/orders
 }
 
 End-to-End Flow
+--------------------
 
 Client
    ↓
@@ -81,6 +82,37 @@ Inventory Updated                ✅
 Notification Consumer            ✅
    ↓
 Notification Processed Events    ✅
+
+
+E-Commerce Saga Pattern (Orchestration) 
+------------------------------------------
+
+POST /orders
+
+Order Service
+    |
+    | OrderCreatedEvent
+    v
+Saga Service
+    |
+    | ReserveInventoryCommand
+    v
+Inventory Service
+    |
+    | InventoryReservedEvent
+    v
+Saga Service
+    |
+    | ProcessPaymentCommand
+    v
+Payment Service
+    |
+    | PaymentCompletedEvent
+    v
+Saga Service
+    |
+    | SagaState = COMPLETED
+
 
 
 NEXT : 

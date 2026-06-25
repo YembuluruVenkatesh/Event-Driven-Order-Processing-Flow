@@ -1,9 +1,6 @@
 package com.example.saga.consumer;
 
-import com.example.common.dto.InventoryReservedEvent;
-import com.example.common.dto.OrderCreatedEvent;
-import com.example.common.dto.ProcessPaymentCommand;
-import com.example.common.dto.ReserveInventoryCommand;
+import com.example.common.dto.*;
 import com.example.saga.entity.SagaState;
 import com.example.saga.producer.SagaProducer;
 import com.example.saga.repository.SagaStateRepository;
@@ -89,4 +86,32 @@ public class SagaConsumer {
                 "Payment processing started"
         );
     }
+
+    @KafkaListener(
+            topics = "payment-completed",
+            groupId = "saga-group"
+    )
+    public void paymentCompleted(
+            PaymentCompletedEvent event) {
+
+        System.out.println(
+                "PaymentCompletedEvent received"
+        );
+
+        SagaState saga =
+                repository.findById(
+                        event.getSagaId()
+                ).orElseThrow();
+
+        saga.setStatus(
+                "COMPLETED"
+        );
+
+        repository.save(saga);
+
+        System.out.println(
+                "Saga COMPLETED"
+        );
+    }
+
 }

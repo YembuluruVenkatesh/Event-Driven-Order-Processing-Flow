@@ -28,6 +28,7 @@
         <module>notification-service</module>
         <module>inventory-service</module>
         <module>saga-service</module>
+        <module>payment-service</module>
     </modules>
 
     <properties>
