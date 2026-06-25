@@ -1,6 +1,6 @@
 package com.example.orders.service;
 
-import com.example.orders.dto.OrderEvent;
+import com.example.orders.dto.OrderCreatedEvent;
 import com.example.orders.dto.OutboxEvent;
 import com.example.orders.entity.Order;
 import com.example.orders.producer.OrderProducer;
@@ -22,7 +22,7 @@ public class OrderService {
     private final ObjectMapper mapper;
 
     @Transactional
-    public Order create(OrderEvent event)
+    public Order create(OrderCreatedEvent event)
             throws Exception {
 
         Order order = Order.builder()

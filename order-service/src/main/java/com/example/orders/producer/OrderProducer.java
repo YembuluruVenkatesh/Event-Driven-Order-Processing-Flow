@@ -1,20 +1,27 @@
 package com.example.orders.producer;
 
-import com.example.orders.dto.OrderEvent;
+import com.example.common.dto.OrderCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class OrderProducer {
 
-    private final KafkaTemplate<String, OrderEvent>
-            kafkaTemplate;
+    private final KafkaTemplate<String,Object> kafkaTemplate;
 
-    public void publish(OrderEvent event) {
+    public void publish(
+            OrderCreatedEvent event) {
 
         kafkaTemplate.send(
-                "orders",event);
+                "order-created",
+                event.getOrderId(),
+                event
+        );
+
+        System.out.println(
+                "OrderCreatedEvent Published"
+        );
     }
 }

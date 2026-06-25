@@ -1,6 +1,6 @@
 package com.example.notification.consumer;
 
-import com.example.common.dto.OrderEvent;
+import com.example.common.dto.OrderCreatedEvent;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ public class DltConsumer {
             topics = "orders-dlt",
             groupId = "notification-dlt-group"
     )
-    public void consume(OrderEvent event)
+    public void consume(OrderCreatedEvent event)
             throws Exception {
 
         System.out.println("===== DLT EVENT RECEIVED =====");

@@ -1,6 +1,6 @@
 package com.example.orders.scheduler;
 
-import com.example.orders.dto.OrderEvent;
+import com.example.common.dto.OrderCreatedEvent;
 import com.example.orders.dto.OutboxEvent;
 import com.example.orders.producer.OrderProducer;
 import com.example.orders.repository.OutboxRepository;
@@ -30,10 +30,10 @@ public class OutboxPublisher {
 
         for (OutboxEvent e : events) {
 
-            OrderEvent event =
+            OrderCreatedEvent event =
                     mapper.readValue(
                             e.getPayload(),
-                            OrderEvent.class
+                            OrderCreatedEvent.class
                     );
 
             System.out.println("Publishing payload: " + event);

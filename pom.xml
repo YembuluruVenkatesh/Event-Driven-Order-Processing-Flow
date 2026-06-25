@@ -27,6 +27,7 @@
         <module>order-service</module>
         <module>notification-service</module>
         <module>inventory-service</module>
+        <module>saga-service</module>
     </modules>
 
     <properties>

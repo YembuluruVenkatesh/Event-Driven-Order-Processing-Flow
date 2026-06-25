@@ -96,3 +96,18 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+
+  saga-service:
+    build:
+      context: ./saga-service
+
+    container_name: saga-service
+
+    ports:
+      - "8083:8083"
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy

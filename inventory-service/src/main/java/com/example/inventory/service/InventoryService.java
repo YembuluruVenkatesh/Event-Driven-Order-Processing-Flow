@@ -1,9 +1,8 @@
 package com.example.inventory.service;
 
-import com.example.common.dto.OrderEvent;
+import com.example.common.dto.ReserveInventoryCommand;
 import com.example.inventory.entity.Inventory;
 import com.example.inventory.repository.InventoryRepository;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,49 +12,53 @@ public class InventoryService {
 
     private final InventoryRepository repository;
 
-    public void reduceStock(OrderEvent event) {
+    public void reduceStock(
+            ReserveInventoryCommand command) {
 
-        try{
-            System.out.println("event: "+event);
-        Inventory inventory =
-                repository.findById(
-                        event.getProduct()
-                ).orElse(
-                        Inventory.builder()
-                                .product(
-                                        event.getProduct())
-                                .stock(100)
-                                .build()
-                );
+        try {
 
-        if (inventory.getStock()
-                < event.getQuantity()) {
+            System.out.println(
+                    "command: " + command);
 
-            throw new RuntimeException(
-                    "Insufficient stock");
-        }
+            Inventory inventory =
+                    repository.findById(
+                            command.getProduct()
+                    ).orElse(
+                            Inventory.builder()
+                                    .product(
+                                            command.getProduct())
+                                    .stock(100)
+                                    .build()
+                    );
 
-        inventory.setStock(
-                inventory.getStock()
-                        - event.getQuantity()
-        );
+            if (inventory.getStock()
+                    < command.getQuantity()) {
 
-        repository.save(inventory);
+                throw new RuntimeException(
+                        "Insufficient stock");
+            }
 
-        System.out.println(
-                "Inventory updated for "
-                        + event.getProduct()
-        );
+            inventory.setStock(
+                    inventory.getStock()
+                            - command.getQuantity()
+            );
+
+            repository.save(inventory);
+
+            System.out.println(
+                    "Inventory updated for "
+                            + command.getProduct()
+            );
+
         } catch (Exception e) {
 
             System.err.println(
-                    "reduceStock inventory : Error processing event: "
-                            + event
+                    "reduceStock inventory : Error processing command: "
+                            + command
             );
 
             e.printStackTrace();
 
-            // Re-throw so Retry/DLT still works
             throw e;
         }
     }

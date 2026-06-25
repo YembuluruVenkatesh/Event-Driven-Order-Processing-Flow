@@ -1,6 +1,6 @@
 package com.example.notification.consumer;
 
-import com.example.common.dto.OrderEvent;
+import com.example.common.dto.OrderCreatedEvent;
 import com.example.notification.entity.ProcessedEvent;
 import com.example.notification.repository.ProcessedEventRepository;
 import com.example.notification.service.EmailService;
@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -27,7 +26,7 @@ public class NotificationConsumer {
             groupId = "notification-group"
     )
     //@Transactional
-    public void consume(OrderEvent event) {
+    public void consume(OrderCreatedEvent event) {
 
         try {
             System.out.println("STEP 1: Event received");

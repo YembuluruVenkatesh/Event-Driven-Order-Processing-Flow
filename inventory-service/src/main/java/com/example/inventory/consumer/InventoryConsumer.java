@@ -1,10 +1,12 @@
 package com.example.inventory.consumer;
 
-import com.example.common.dto.OrderEvent;
+import com.example.common.dto.InventoryFailedEvent;
+import com.example.common.dto.InventoryReservedEvent;
+import com.example.common.dto.ReserveInventoryCommand;
 import com.example.inventory.entity.ProcessedEvent;
+import com.example.inventory.producer.InventoryProducer;
 import com.example.inventory.repository.ProcessedEventRepository;
 import com.example.inventory.service.InventoryService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
@@ -18,26 +20,31 @@ public class InventoryConsumer {
 
     private final InventoryService inventoryService;
     private final ProcessedEventRepository repository;
+    private final InventoryProducer producer;
 
     @KafkaListener(
-            topics = "orders",
+            topics = "reserve-inventory",
             groupId = "inventory-group"
     )
     @Transactional
-    public void consume(OrderEvent event) {
+    public void consume(
+            ReserveInventoryCommand command) {
 
         try {
 
-            System.out.println("STEP 1: Event received");
-            System.out.println(event);
+            System.out.println("STEP 1: Command received");
+            System.out.println(command);
 
-            System.out.println("STEP 2: Checking duplicate");
+            String eventId =
+                    command.getSagaId();
 
-            if (repository.existsById(
-                    event.getEventId())) {
+            System.out.println(
+                    "STEP 2: Checking duplicate");
+
+            if (repository.existsById(eventId)) {
 
                 System.out.println(
-                        "Duplicate event ignored");
+                        "Duplicate command ignored");
 
                 return;
             }
@@ -45,25 +52,45 @@ public class InventoryConsumer {
             System.out.println(
                     "STEP 3: Calling reduceStock");
 
-            inventoryService.reduceStock(event);
+            inventoryService.reduceStock(command);
 
             System.out.println(
-                    "STEP 4: Saving ProcessedEvent");
+                    "STEP 4: Publishing InventoryReservedEvent");
+
+            producer.publishReserved(
+                    new InventoryReservedEvent(
+                            command.getSagaId(),
+                            command.getOrderId(),
+                            command.getProduct(),
+                            command.getQuantity()
+                    )
+            );
+
+            System.out.println(
+                    "STEP 5: Saving ProcessedEvent");
 
             repository.save(
                     new ProcessedEvent(
-                            event.getEventId(),
+                            eventId,
                             LocalDateTime.now()
                     )
             );
 
             System.out.println(
-                    "STEP 5: SUCCESS");
+                    "STEP 6: SUCCESS");
 
         } catch (Exception e) {
 
             System.err.println(
                     "ERROR OCCURRED");
+
+            producer.publishFailed(
+                    new InventoryFailedEvent(
+                            command.getSagaId(),
+                            command.getOrderId(),
+                            e.getMessage()
+                    )
+            );
 
             e.printStackTrace();
 

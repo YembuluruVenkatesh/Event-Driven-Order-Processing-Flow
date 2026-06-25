@@ -1,6 +1,6 @@
 package com.example.orders.controller;
 
-import com.example.orders.dto.OrderEvent;
+import com.example.orders.dto.OrderCreatedEvent;
 import com.example.orders.entity.Order;
 import com.example.orders.service.OrderService;
 
@@ -18,7 +18,7 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<Order> create(
-            @RequestBody OrderEvent event)
+            @RequestBody OrderCreatedEvent event)
             throws Exception {
 
         return ResponseEntity.ok(

@@ -10,13 +10,9 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 @Data
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderEvent implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
+public class OrderCreatedEvent {
 
     private String eventId;
 
@@ -25,8 +21,4 @@ public class OrderEvent implements Serializable {
     private String product;
 
     private Integer quantity;
-
-    private String status;
-
-    private LocalDateTime createdAt;
 }
